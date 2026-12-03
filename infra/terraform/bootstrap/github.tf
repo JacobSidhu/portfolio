@@ -1,7 +1,7 @@
 locals {
   # Branches allowed to deploy to each environment. Prod is main only.
   deployment_branches = {
-    dev  = ["main", "ui/home"]
+    dev  = ["main", "ui/home", "ui/update-list"]
     stag = ["main"]
     prod = ["main"]
   }
