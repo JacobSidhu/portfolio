@@ -25,6 +25,10 @@ on:
   pull_request:
     branches:
       - main
+  # Feature/deployment branch pushes validate the dev plan automatically.
+  push:
+    branches:
+      - ui/update-list
 
 concurrency:
   group: ${{ inputs.environment || 'dev' }}-CD
