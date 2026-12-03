@@ -5,8 +5,11 @@ export function initContactForm() {
   const form = document.getElementById('contact-form');
   const status = form.querySelector('.contact-status');
   const submit = form.querySelector('button[type="submit"]');
-  const endpoint = form.elements.endpoint.value.trim();
-  const configured = /^https?:\/\//.test(endpoint);
+  // API Gateway serves both the site and POST /contact, so the relative path works
+  // in every deployed environment. VITE_API_CONTACT_URL only overrides it (e.g. for
+  // `npm run dev`, where the page is served by Vite rather than API Gateway).
+  const override = form.elements.endpoint.value.trim();
+  const endpoint = /^https?:\/\//.test(override) ? override : '/contact';
 
   const setStatus = (text, kind) => {
     status.textContent = text;
@@ -26,10 +29,6 @@ export function initContactForm() {
     form.elements.message.closest('.contact-field').classList.toggle('invalid', !data.message);
     if (!emailOk || !data.message) {
       setStatus('Please add a valid email address and a message.', 'err');
-      return;
-    }
-    if (!configured) {
-      setStatus('The contact form is not connected yet. Please try again later.', 'err');
       return;
     }
     submit.disabled = true;
