@@ -53,6 +53,7 @@ jobs:
       TF_VAR_ses_from_email: ${{ secrets.SES_FROM_EMAIL }}
       TF_VAR_ses_auto_reply_from_email: ${{ secrets.SES_AUTO_REPLY_FROM_EMAIL }}
       TF_VAR_contact_recipient_email: ${{ secrets.CONTACT_RECIPIENT_EMAIL }}
+      VITE_API_CONTACT_URL: ${{ secrets.VITE_API_CONTACT_URL }}
 
     steps:
       - name: Checkout repository
