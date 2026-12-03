@@ -1,0 +1,108 @@
+/* Achievement categories share a heading and reveal only their own content. */
+.certifications{padding:34px 0 80px;min-height:60vh}
+.certifications h2{
+  font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
+  font-size:clamp(30px,3.5vw,50px);line-height:1.12;letter-spacing:-1.5px;margin:0 0 30px;
+}
+.certifications h2 .accent{color:var(--green)}
+.certification-segments{
+  display:flex;width:fit-content;max-width:100%;gap:4px;padding:5px;
+  border:1px solid var(--line);border-radius:999px;background:var(--card);
+}
+.certification-segment{position:relative;flex:1;min-width:0;cursor:pointer}
+.certification-segment input{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.certification-segment span{
+  display:block;padding:12px 26px;border-radius:999px;text-align:center;
+  font-size:15px;font-weight:600;line-height:1.4;color:var(--muted);
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.certification-segment:hover span{color:var(--text);background:rgba(255,255,255,.06)}
+.certification-segment input:checked + span{
+  color:var(--bg);background:var(--green);box-shadow:0 2px 12px rgba(53,224,92,.15);
+}
+.certification-segment input:focus-visible + span{outline:2px solid var(--text);outline-offset:3px}
+@media (max-width:480px){
+  .certification-segments{width:100%}
+  .certification-segment span{padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.certification-segment span{transition:none}}
+
+/* Keep the heading and category selector together on wide screens. */
+@media (min-width:960px){
+  .certifications-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .certifications h2{margin-bottom:0}
+  .certification-segments{flex-shrink:0}
+}
+
+.certifications-head{margin-bottom:30px}
+.certification-content{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.certifications:has(input[value="badges"]:checked) .badges-content,
+.certifications:has(input[value="courses"]:checked) .courses-content{display:grid}
+.certificate-card{
+  overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);
+}
+/* Images fill the same landscape frame edge to edge. */
+.certificate-preview{
+  display:block;aspect-ratio:4 / 3;overflow:hidden;
+  background:var(--bg-2);border-bottom:1px solid var(--line);
+}
+.certificate-preview img{display:block;width:100%;height:100%;object-fit:fill}
+.certificate-details{padding:24px}
+.certificate-issuer{color:var(--green);font-size:13px;font-weight:600}
+.certificate-details h3{
+  margin:10px 0;font-family:"Plus Jakarta Sans",sans-serif;font-size:21px;line-height:1.35;letter-spacing:-.4px;
+}
+.certificate-details p{color:var(--muted);font-size:14px;line-height:1.6}
+.certificate-meta{display:grid;gap:12px;margin:22px 0;font-size:14px;line-height:1.5}
+.certificate-meta dt{color:var(--muted);font-size:12px;margin-bottom:2px}
+.certificate-meta dd{margin:0}
+.certificate-link{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:14px;font-weight:600}
+.certificate-link:hover{text-decoration:underline}
+.certificate-link:focus-visible,.certificate-preview:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+@media (max-width:1180px){
+  .certification-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .certification-content{grid-template-columns:1fr}
+}
+
+.badge-preview{display:grid;place-items:center;padding:28px;border-bottom:1px solid var(--line)}
+.badge-preview img{display:block;width:100%;max-width:260px;height:auto}
+
+.achievement-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.course-provider-filter{display:none;position:relative;flex-shrink:0}
+.certifications:has(input[value="courses"]:checked) .course-provider-filter{display:block}
+.course-provider-filter summary{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:57px;
+  padding:12px 22px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--muted);font:600 15px/1.4 Inter,system-ui,sans-serif;
+  list-style:none;cursor:pointer;transition:border-color .2s,color .2s,background .2s;
+}
+.course-provider-filter summary::-webkit-details-marker{display:none}
+.course-provider-filter summary svg{color:var(--green);transition:transform .2s}
+.course-provider-filter summary:hover,.course-provider-filter[open] summary{
+  border-color:rgba(53,224,92,.45);background:var(--card-2);color:var(--text);
+}
+.course-provider-filter[open] summary svg{transform:rotate(180deg)}
+.course-provider-options{
+  position:absolute;top:calc(100% + 10px);left:0;z-index:5;min-width:100%;
+  padding:6px;border:1px solid var(--line);border-radius:16px;
+  background:var(--bg-2);box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+.course-provider-options label{display:block;position:relative;cursor:pointer}
+.course-provider-options label span{
+  display:block;white-space:nowrap;padding:11px 16px;border-radius:10px;
+  font-size:14px;font-weight:600;line-height:1.4;color:var(--muted);
+}
+.course-provider-options label:hover span{background:rgba(255,255,255,.06);color:var(--text)}
+.course-provider-options input:checked + span{background:rgba(53,224,92,.12);color:var(--green)}
+.course-provider-filter summary:focus-visible,.course-provider-options input:focus-visible + span{
+  outline:2px solid var(--green);outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  .course-provider-filter summary,.course-provider-filter summary svg{transition:none}
+}
+@media (max-width:959px){.achievement-controls{justify-content:flex-start}}
